@@ -105,3 +105,16 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# --- FireWing ---
+Build/
+web/master-server/node_modules/
+web/master-server/.env
+web/master-server/data/
+web/downloads/
+installer/Output/
+installer/UnityHubSetup.exe
+installer/unity-export.log
+Assets/FireWing/Content/**
+!Assets/FireWing/Content/.gitkeep
+tools/asset-library/__pycache__/

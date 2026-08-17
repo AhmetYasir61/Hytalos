@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FireWing.pro — Anime FPS</title>
+  <meta name="description" content="FireWing: açık kaynak anime FPS. Sunucu listesi, FWEditör ve topluluk haritaları.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/">FIREWING<span>.pro</span></a>
+    <nav>
+      <a href="#servers">Sunucular</a>
+      <a href="#editor">FWEditör</a>
+      <a href="#workshop">Atölye</a>
+      <a href="#download">İndir</a>
+    </nav>
+    <div class="account" id="account">
+      <button class="ghost" data-open="login">Giriş</button>
+      <button class="primary" data-open="register">Kayıt Ol</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>FireWing</h1>
+    <p class="tagline">Anime FPS. Kendi sunucunu kur, kendi haritanı yap, kendi karakterini tasarla.</p>
+    <div class="stats">
+      <div><strong id="stat-servers">—</strong><span>aktif sunucu</span></div>
+      <div><strong id="stat-players">—</strong><span>çevrimiçi oyuncu</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="primary big" href="#download">Oyunu İndir</a>
+      <a class="ghost big" href="#editor">FWEditör'ü Al</a>
+    </div>
+  </section>
+
+  <section id="servers">
+    <h2>Sunucu Listesi</h2>
+    <p class="muted">
+      Liste tamamen otomatik: sunucular master server'a kendileri sinyal gönderir, biz
+      hiçbir şey eklemeyiz. Topluluğun açtığı özel sunucular da anında burada görünür.
+    </p>
+
+    <div class="filters">
+      <input id="filter-search" type="search" placeholder="Sunucu, harita veya mod ara…">
+      <select id="filter-region">
+        <option value="">Tüm bölgeler</option>
+        <option value="eu">Avrupa</option>
+        <option value="tr">Türkiye</option>
+        <option value="na">Kuzey Amerika</option>
+        <option value="as">Asya</option>
+      </select>
+      <label><input type="checkbox" id="filter-notempty"> Sadece dolu sunucular</label>
+      <button class="ghost" id="refresh">Yenile</button>
+    </div>
+
+    <table class="servers">
+      <thead>
+        <tr>
+          <th>Sunucu</th><th>Mod</th><th>Harita</th><th>Bölge</th>
+          <th class="num">Oyuncu</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="server-rows">
+        <tr><td colspan="6" class="muted">Yükleniyor…</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="editor">
+    <h2>FWEditör</h2>
+    <p class="muted">
+      Harita tasarla, karakter yap, materyalleri anime toon shader'a çevir, sonucu tek
+      tuşla atölyeye yükle. İndirmek için hesap gerekiyor — editör terimlerini kabul
+      eden hesaplar yayınlama yetkisi alır.
+    </p>
+    <ul class="features">
+      <li><strong>Map Editor</strong> Terrain fırçası, obje yerleştirme, spawn noktaları, .fwmap dışa aktarma</li>
+      <li><strong>Character Studio</strong> Blendshape morph'ları, kıyafet slotları, kilitli taban katmanı</li>
+      <li><strong>Toon Material Wizard</strong> İçe aktarılan materyalleri tek tıkla FireWing/AnimeToon'a çevirir</li>
+      <li><strong>Outline Baker</strong> Kırık outline'ları düzelten yumuşatılmış normal baker'ı</li>
+      <li><strong>Publish</strong> FireWing.pro hesabıyla doğrudan yayın</li>
+    </ul>
+    <div class="cta-row">
+      <button class="primary big" id="download-editor" disabled>Giriş yaparak indir</button>
+      <a class="ghost big" href="/editor/terms">Editör Şartları</a>
+    </div>
+  </section>
+
+  <section id="workshop">
+    <h2>Topluluk Haritaları</h2>
+    <div id="workshop-list" class="cards"><p class="muted">Yükleniyor…</p></div>
+  </section>
+
+  <section id="download">
+    <h2>İndir</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Oyun İstemcisi</h3>
+        <p class="muted">Windows 64-bit. Launcher güncellemeleri otomatik yapar.</p>
+        <a class="primary" href="/dl/FireWingLauncher.exe">Launcher'ı İndir</a>
+      </article>
+      <article class="card">
+        <h3>Dedicated Server</h3>
+        <p class="muted">
+          Kendi sunucunu aç. <code>.serv</code> yapılandırma dosyanı düzenle, çalıştır —
+          listede otomatik belirir.
+        </p>
+        <a class="ghost" href="/dl/FireWingServer.zip">Sunucu Paketi</a>
+      </article>
+      <article class="card">
+        <h3>FWEditör</h3>
+        <p class="muted">Installer.exe ile tek tıkla kurulum.</p>
+        <a class="ghost" href="#editor">Editör Sayfası</a>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p>FireWing.pro · Tüm içerik kendi üretimimiz veya CC0/MIT lisanslı ücretsiz varlıklardır.</p>
+    <p><a href="/attribution">Varlık atıfları</a> · <a href="/editor/terms">Editör şartları</a></p>
+  </footer>
+
+  <!-- auth modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-body">
+      <button class="close" data-close>×</button>
+      <h3 id="modal-title">Giriş Yap</h3>
+      <form id="auth-form">
+        <label class="reg-only">Kullanıcı adı
+          <input name="username" autocomplete="username" minlength="3" maxlength="20">
+        </label>
+        <label class="reg-only">E-posta
+          <input name="email" type="email" autocomplete="email">
+        </label>
+        <label class="login-only">Kullanıcı adı veya e-posta
+          <input name="identifier" autocomplete="username">
+        </label>
+        <label>Parola
+          <input name="password" type="password" autocomplete="current-password" minlength="10" required>
+        </label>
+        <p class="hint reg-only">En az 10 karakter.</p>
+        <p class="error" id="auth-error" hidden></p>
+        <button class="primary big" type="submit">Devam</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

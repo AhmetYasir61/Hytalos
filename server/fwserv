@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# FireWing dedicated server launcher.
+#
+# Reads a .serv file, translates it into command-line arguments and environment for the
+# headless Unity build, then supervises the process. Restart-on-crash is on by default
+# because a community host is usually unattended.
+#
+# Usage: ./fwserv [config.serv]
+
+set -euo pipefail
+
+CONFIG="${1:-example.serv}"
+BINARY="${FW_SERVER_BINARY:-./FireWingServer}"
+RESTART_DELAY=5
+MAX_RAPID_RESTARTS=5
+
+if [[ ! -f "$CONFIG" ]]; then
+  echo "fwserv: config not found: $CONFIG" >&2
+  exit 1
+fi
+
+if [[ ! -x "$BINARY" ]]; then
+  echo "fwserv: server binary not found or not executable: $BINARY" >&2
+  echo "        Download the server package from https://firewing.pro/#download" >&2
+  exit 1
+fi
+
+# Minimal TOML-ish reader: enough for the flat key = value pairs a .serv file uses.
+# Values keep their quotes stripped; arrays are left as-is for the server to parse.
+read_key() {
+  local key="$1" default="${2:-}"
+  local value
+  value=$(grep -E "^[[:space:]]*${key}[[:space:]]*=" "$CONFIG" | head -n1 | cut -d= -f2- || true)
+  value="${value#"${value%%[![:space:]]*}"}"   # trim leading space
+  value="${value%"${value##*[![:space:]]}"}"   # trim trailing space
+  value="${value%\"}"
+  value="${value#\"}"
+  echo "${value:-$default}"
+}
+
+MAP=$(read_key map "maps/sakura_district.fwmap")
+PORT=$(read_key port 30120)
+NAME=$(read_key name "FireWing Server")
+HOST_TOKEN=$(read_key host_token "")
+MASTER_URL=$(read_key master_url "https://api.firewing.pro")
+
+if [[ -z "$HOST_TOKEN" ]]; then
+  echo "fwserv: no host_token set — running in private mode (not publicly listed)."
+fi
+
+echo "fwserv: starting \"$NAME\" on port $PORT, map $MAP"
+
+export FW_HOST_TOKEN="$HOST_TOKEN"
+export FW_MASTER_URL="$MASTER_URL"
+export FW_CONFIG_PATH="$CONFIG"
+
+restarts=0
+last_start=0
+
+# Forward termination to the child so `docker stop` and systemd shut down cleanly
+# instead of waiting for the kill timeout.
+child_pid=""
+shutdown() {
+  echo "fwserv: shutting down…"
+  [[ -n "$child_pid" ]] && kill -TERM "$child_pid" 2>/dev/null || true
+  wait "$child_pid" 2>/dev/null || true
+  exit 0
+}
+trap shutdown SIGINT SIGTERM
+
+while true; do
+  last_start=$(date +%s)
+
+  "$BINARY" \
+    -batchmode -nographics -server \
+    -map "$MAP" \
+    -port "$PORT" \
+    -logFile /dev/stdout &
+  child_pid=$!
+
+  set +e
+  wait "$child_pid"
+  code=$?
+  set -e
+
+  if [[ $code -eq 0 ]]; then
+    echo "fwserv: server exited cleanly."
+    exit 0
+  fi
+
+  # A crash within a few seconds of boot usually means a bad config, and restarting
+  # forever would just spam the logs. Give up after a handful of fast failures.
+  if (( $(date +%s) - last_start < 15 )); then
+    restarts=$((restarts + 1))
+    if (( restarts >= MAX_RAPID_RESTARTS )); then
+      echo "fwserv: exited $restarts times in quick succession (code $code). Check the config." >&2
+      exit "$code"
+    fi
+  else
+    restarts=0
+  fi
+
+  echo "fwserv: exited with code $code, restarting in ${RESTART_DELAY}s…"
+  sleep "$RESTART_DELAY"
+done

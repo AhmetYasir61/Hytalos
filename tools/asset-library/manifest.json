@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0",
+  "_comment": [
+    "Curated index of free assets FireWing is permitted to ship.",
+    "RULES: every entry must be CC0, CC-BY, MIT, Apache-2.0 or an equivalent licence that",
+    "allows commercial use and redistribution. Anything 'free to download but not to",
+    "redistribute' does NOT belong here — it breaks the installer and the workshop.",
+    "URLs point at the source page, not a direct download; fetch_assets.py resolves them.",
+    "Verify every licence yourself before shipping: upstream terms change."
+  ],
+  "entries": [
+    {
+      "id": "firewing.base_female_a",
+      "name": "FireWing Base Body A (feminine)",
+      "category": "base_mesh",
+      "source": "FireWing (this project)",
+      "url": "https://github.com/AhmetYasir61/Hytalos",
+      "license": "MIT",
+      "attribution": "FireWing Studios",
+      "format": "fbx",
+      "notes": "Rigged, morph-ready base body. Ships with the FW_CoveredMask blendshape and is never rendered without a locked base layer."
+    },
+    {
+      "id": "firewing.base_male_a",
+      "name": "FireWing Base Body B (masculine)",
+      "category": "base_mesh",
+      "source": "FireWing (this project)",
+      "url": "https://github.com/AhmetYasir61/Hytalos",
+      "license": "MIT",
+      "attribution": "FireWing Studios",
+      "format": "fbx",
+      "notes": "Same rig and morph naming as base_female_a so outfits fit both."
+    },
+    {
+      "id": "firewing.baselayer.classic",
+      "name": "Locked Base Layer — Classic",
+      "category": "base_layer",
+      "source": "FireWing (this project)",
+      "url": "https://github.com/AhmetYasir61/Hytalos",
+      "license": "MIT",
+      "attribution": "FireWing Studios",
+      "format": "fbx",
+      "notes": "Default permanent layer. Style choice only; cannot be unequipped."
+    },
+    {
+      "id": "firewing.baselayer.sport",
+      "name": "Locked Base Layer — Sport",
+      "category": "base_layer",
+      "source": "FireWing (this project)",
+      "url": "https://github.com/AhmetYasir61/Hytalos",
+      "license": "MIT",
+      "attribution": "FireWing Studios",
+      "format": "fbx",
+      "notes": "Alternative style for the permanent base layer."
+    },
+
+    {
+      "id": "vroid.studio",
+      "name": "VRoid Studio (anime character authoring tool)",
+      "category": "tool",
+      "source": "pixiv",
+      "url": "https://vroid.com/en/studio",
+      "license": "Proprietary tool, per-model licence chosen by the author",
+      "attribution": "Models exported by the FireWing team",
+      "format": "vrm",
+      "notes": "Free tool. Models YOU author are yours — this is the fastest route to original anime base meshes. Do not import other people's VRoid Hub models without checking their per-model licence."
+    },
+    {
+      "id": "makehuman.community",
+      "name": "MakeHuman",
+      "category": "tool",
+      "source": "MakeHuman Community",
+      "url": "http://www.makehumancommunity.org/",
+      "license": "AGPL (tool), CC0 (mesh output)",
+      "attribution": "None required — output is CC0",
+      "format": "fbx",
+      "notes": "Output meshes are explicitly CC0, which makes this the safest source for a redistributable rigged base body with morph targets."
+    },
+    {
+      "id": "mixamo.animations",
+      "name": "Mixamo character animations",
+      "category": "animation",
+      "source": "Adobe Mixamo",
+      "url": "https://www.mixamo.com/",
+      "license": "Free for commercial use (Adobe account required)",
+      "attribution": "None required",
+      "format": "fbx",
+      "notes": "Locomotion, idles and combat sets. Retargets onto the FireWing rig via Unity's Humanoid avatar."
+    },
+    {
+      "id": "quaternius.ultimate_nature",
+      "name": "Quaternius — Ultimate Nature Pack",
+      "category": "nature",
+      "source": "Quaternius",
+      "url": "https://quaternius.com/packs/ultimatenature.html",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius (not required)",
+      "format": "gltf",
+      "notes": "Stylized trees, rocks and foliage. Reads well under the toon shader with no rework."
+    },
+    {
+      "id": "quaternius.modular_buildings",
+      "name": "Quaternius — Modular Buildings",
+      "category": "architecture",
+      "source": "Quaternius",
+      "url": "https://quaternius.com/",
+      "license": "CC0-1.0",
+      "attribution": "Quaternius (not required)",
+      "format": "gltf",
+      "notes": "Kit-bash pieces for the map editor's architecture category."
+    },
+    {
+      "id": "kenney.city_kit",
+      "name": "Kenney — City Kit",
+      "category": "architecture",
+      "source": "Kenney",
+      "url": "https://kenney.nl/assets/city-kit-commercial",
+      "license": "CC0-1.0",
+      "attribution": "Kenney.nl (not required)",
+      "format": "gltf",
+      "notes": "Low-poly urban blocks for the sample map's street district."
+    },
+    {
+      "id": "kenney.ui_pack",
+      "name": "Kenney — UI Pack",
+      "category": "ui",
+      "source": "Kenney",
+      "url": "https://kenney.nl/assets/ui-pack",
+      "license": "CC0-1.0",
+      "attribution": "Kenney.nl (not required)",
+      "format": "png",
+      "notes": "Placeholder UI sprites for the launcher and in-game HUD."
+    },
+    {
+      "id": "polyhaven.hdri_sky",
+      "name": "Poly Haven — HDRI skies",
+      "category": "texture",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/hdris",
+      "license": "CC0-1.0",
+      "attribution": "Poly Haven (not required)",
+      "format": "hdr",
+      "notes": "Environment lighting. Use the low-res variants; anime skies are usually painted anyway."
+    },
+    {
+      "id": "polyhaven.textures",
+      "name": "Poly Haven — PBR textures",
+      "category": "texture",
+      "source": "Poly Haven",
+      "url": "https://polyhaven.com/textures",
+      "license": "CC0-1.0",
+      "attribution": "Poly Haven (not required)",
+      "format": "png",
+      "notes": "Terrain and prop surfaces."
+    },
+    {
+      "id": "ambientcg.surfaces",
+      "name": "ambientCG — surface library",
+      "category": "texture",
+      "source": "ambientCG",
+      "url": "https://ambientcg.com/",
+      "license": "CC0-1.0",
+      "attribution": "ambientCG (not required)",
+      "format": "png",
+      "notes": "Large CC0 PBR set with a clean download API."
+    },
+    {
+      "id": "freesound.cc0",
+      "name": "Freesound — CC0 filter",
+      "category": "audio",
+      "source": "Freesound",
+      "url": "https://freesound.org/search/?f=license:%22Creative+Commons+0%22",
+      "license": "CC0-1.0",
+      "attribution": "Per-sound; CC0 filter requires none",
+      "format": "wav",
+      "notes": "IMPORTANT: only use the CC0 filter. Freesound also hosts CC-BY-NC audio, which is not usable here."
+    },
+    {
+      "id": "opengameart.cc0",
+      "name": "OpenGameArt — CC0 collection",
+      "category": "mixed",
+      "source": "OpenGameArt",
+      "url": "https://opengameart.org/art-search-advanced?field_art_licenses_tid%5B%5D=4",
+      "license": "CC0-1.0",
+      "attribution": "Per-entry",
+      "format": "mixed",
+      "notes": "Check each entry's licence individually — the site mixes licences heavily."
+    },
+    {
+      "id": "sketchfab.cc0",
+      "name": "Sketchfab — downloadable CC0 models",
+      "category": "mixed",
+      "source": "Sketchfab",
+      "url": "https://sketchfab.com/search?features=downloadable&licenses=7c23a1ba438d4306920229c12afcb5f9&type=models",
+      "license": "CC0-1.0",
+      "attribution": "Per-model",
+      "format": "gltf",
+      "notes": "Filter is pinned to CC0. Anime-styled props and hair are plentiful here."
+    }
+  ]
+}

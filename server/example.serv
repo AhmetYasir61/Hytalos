@@ -1,0 +1,40 @@
+# FireWing dedicated server configuration (.serv)
+#
+# Edit this file, then run:   ./fwserv example.serv
+# The server registers itself with the public directory automatically — there is no
+# manual listing step. Delete host_token to run completely private (direct-connect only).
+
+[server]
+name        = "Sakura District | TR Public"
+port        = 30120
+max_players = 32
+region      = "tr"
+password    = ""                 # leave empty for an open server
+tags        = ["anime", "fps", "casual"]
+
+[game]
+map         = "maps/sakura_district.fwmap"
+mode        = "deathmatch"
+round_time  = 600                # seconds
+friendly_fire = false
+
+[listing]
+# Issued at https://firewing.pro under Account > Hosts. Shown once — keep it secret.
+# The directory records the IP the heartbeat arrives from, so this token cannot be
+# used to list someone else's address.
+host_token  = ""
+master_url  = "https://api.firewing.pro"
+heartbeat_seconds = 30
+
+[content]
+# Extra .fwmap files clients download on join, served from this host.
+map_rotation = [
+  "maps/sakura_district.fwmap",
+  "maps/rooftop_night.fwmap"
+]
+content_port = 30121
+
+[admin]
+# Usernames granted server commands. Uses FireWing.pro account names.
+admins = []
+rcon_password = ""

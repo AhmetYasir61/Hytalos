@@ -1,0 +1,55 @@
+# FireWing web stack: master server API + static site + TLS termination.
+#
+#   cp master-server/.env.example master-server/.env   # fill in FW_JWT_SECRET
+#   docker compose up -d
+#
+# Point firewing.pro and api.firewing.pro at this host's IP, then run the certbot
+# service once to issue certificates (see docs/DEPLOY.md).
+
+services:
+  master:
+    build:
+      context: ./master-server
+    restart: unless-stopped
+    env_file: ./master-server/.env
+    environment:
+      PORT: 8080
+      FW_DB_PATH: /data/firewing.db
+    volumes:
+      - master-data:/data
+    # Not published to the host: nginx is the only way in.
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      - master
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/firewing.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./site:/var/www/firewing:ro
+      - ./downloads:/var/www/downloads:ro
+      - certbot-conf:/etc/letsencrypt:ro
+      - certbot-www:/var/www/certbot:ro
+
+  certbot:
+    image: certbot/certbot:latest
+    volumes:
+      - certbot-conf:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+    # Renewal check twice a day; certbot itself no-ops until renewal is due.
+    entrypoint: sh -c "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"
+
+volumes:
+  master-data:
+  certbot-conf:
+  certbot-www:
